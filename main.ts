@@ -1,7 +1,8 @@
-// Wrenwood Banner — hand-in entrypoint (Node 22, standard library only).
+// Wrenwood Banner v2 — hand-in entrypoint (Node 22, standard library only).
 // The game lives in game/: static files a desktop browser loads offline.
-// 10 unit classes, 24 abilities, 12 missions, 4 modes, terrain cover and
-// high ground, initiative turn order, enemy AI and a boss finale.
+// 16 unit classes, 38 abilities, 16 enemy kinds, 3 bosses, 36 missions,
+// 6 modes, 12 combos, terrain cover and high ground, weather, initiative
+// turn order, enemy AI and telegraphed boss strikes.
 // This program copies game/ and screenshots/ into the output directory
 // and writes dossier.json with the vendored make.fun library.
 // Locally: node serve.ts  ·  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
@@ -12,8 +13,8 @@ import { buildDossier, DOSSIER_MAX_BYTES } from './vendor/makefun-game.ts';
 
 export const GAME = {
   title: 'Wrenwood Banner',
-  version: '1.0.0',
-  tagline: '10 classes, 24 abilities, 12 missions, 4 modes',
+  version: '2.0.0',
+  tagline: '16 classes, 38 abilities, 36 missions, 6 modes, 16 foe kinds, 3 bosses',
 };
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
